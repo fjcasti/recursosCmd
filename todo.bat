@@ -35,9 +35,9 @@ echo  (sin opciones)     Lista las tareas pendientes
 echo( /?                 Muestra esta ayuda
 echo  /a XXX             Crea una nueva tarea con el texto XXX
 echo  /l                 Lista todas las tareas
-echo  /c NNN             Completa la tarea con el número NNN
+echo  /c NNN             Completa la tarea con el nï¿½mero NNN
 echo  /d NNN             Muestra el detalle de la tarea NNN
-echo  /n NNN XXX         Añade una nota con el texto XXX a la tarea XXX
+echo  /n NNN XXX         Aï¿½ade una nota con el texto XXX a la tarea XXX
 echo  /+ NNN             Incrementa la prioridad de la tarea NNN
 echo  /- NNN             Decrementa la prioridad de la tarea NNN
 echo  /compacta          Elimina tareas completadas y renumera las restantes
@@ -418,6 +418,10 @@ if /i "!_confirm!" neq "S" (
     echo Operacion cancelada.
     goto :end
 )
+call :get_now
+set "_backup=%DATAFILE%.!_now!"
+copy "%DATAFILE%" "!_backup!" >nul
+echo Copia de seguridad: !_backup!
 set "_new_id=0"
 for /f "usebackq tokens=1-5* delims=|" %%a in ("%DATAFILE%") do (
     if /i "%%a"=="T" (
